@@ -65,6 +65,7 @@ tsu
 mkdir ../ubuntu-arm64
 tar xvf ubuntu-base-24.04.3-base-arm64.tar.gz -C ../ubuntu-arm64
 ```
+Left from tsu:
 ```bash
 exit
 ```
@@ -205,7 +206,10 @@ echo "source /var/lib/logout" >> /home/ubuntu/.bash_logout
 sed -i '/pam_keyinit.so/d' /etc/pam.d/login || true
 sed -i '/pam_keyinit.so/d' /etc/pam.d/su-l || true
 ```
-
+Left from ubuntu:
+```bash
+exit
+```
 ---
 
 ## 👤 Step 11: Switch Default User to Ubuntu
@@ -217,7 +221,7 @@ source ~/.bashrc
 chmod +x ~/startubuntu.sh
 ```
 
-To start Ubuntu:
+start Ubuntu:
 ```bash
 ubuntu
 ```
