@@ -83,38 +83,27 @@ if [ "$(whoami)" = "root" ]; then
   echo -e "\nROOT ACCESS IS NOT ALLOWED HERE!\n"
   exit 1
 fi
-
 BBX="$PREFIX/bin/busybox"
 UBUNTUROOT="/data/data/com.termux/files/ubuntu-arm64"
 TMPDIR="$UBUNTUROOT/tmp"
 XDG_RUNTIME_DIR="$UBUNTUROOT/tmp/XDG"
-
-# Start PulseAudio and Termux:X11
 pulseaudio --start --exit-idle-time=-1 --system=false   --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" >/dev/null 2>&1 &
-
-# Mount system directories
 su -c "$BBX mount -o remount,dev,suid /data"
 su -c "$BBX mount --bind /dev $UBUNTUROOT/dev"
 su -c "$BBX mount --bind /dev/pts $UBUNTUROOT/dev/pts"
 su -c "$BBX mount --bind /proc $UBUNTUROOT/proc"
 su -c "$BBX mount --bind /sys $UBUNTUROOT/sys"
-
-# Launch X11 and enter chroot
 termux-x11 :0 -ac >/dev/null 2>&1 &
 X11_PID=$!
 su -c "$BBX chroot $UBUNTUROOT /bin/su - root"
-
-# Cleanup after exit
 kill -9 $X11_PID 2>/dev/null
 pulseaudio --kill
 su -c "umount -lf $UBUNTUROOT/dev/pts" 2>/dev/null
 su -c "umount -lf $UBUNTUROOT/dev" 2>/dev/null
 su -c "umount -lf $UBUNTUROOT/proc" 2>/dev/null
 su -c "umount -lf $UBUNTUROOT/sys" 2>/dev/null
-
 echo -e "\n© Kagenou - 2025"
 EOF
-
 chmod +x startubuntu.sh
 ```
 
@@ -256,7 +245,6 @@ echo "XFCE4 running in background. Switch to Termux:X11 to view the desktop."
   pkill -9 -U "$(id -u)" 2>/dev/null || true
 ) & disown
 EOF
-
 sudo chmod +x /usr/local/bin/desk
 echo 'export PATH=$PATH:/usr/local/bin' >> ~/.bashrc
 ```
@@ -269,5 +257,14 @@ echo 'export PATH=$PATH:/usr/local/bin' >> ~/.bashrc
 **Username:** `ubuntu`  
 **Password:** `123`  
 **To start GUI:** `desk`
+
+---
+
+## Troubleshooting & Notes
+-This guide only work on arm64
+- If `termux-x11` fails to show display, check that the Termux:X11 app has permission and is running on your Android device.
+- If `XDG_RUNTIME_DIR` ownership mismatch appears (`uid 100000` vs `uid 1000`), create a dedicated XDG folder inside the chroot and chown it appropriately.
+- For audio issues, ensure pulseaudio is running in Termux host and `PULSE_SERVER` is set to `127.0.0.1`.
+- Always backup important data before experimenting with chroot or rooting.
 
 ---
