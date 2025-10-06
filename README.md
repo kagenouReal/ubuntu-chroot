@@ -2,8 +2,10 @@
 © 2025 - Written by Kagenou
 
 ---
+## ⛓️‍💥 In XFCE4 Desktop
 ![XFCE4 Desktop](./example1.png)
 
+## 🫆 In SSH Ubuntu
 ![SSH Ubuntu](./example2.png)
 
 ## 📖 Overview
