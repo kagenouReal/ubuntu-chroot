@@ -2,6 +2,9 @@
 © 2025 - Written by Kagenou
 
 ---
+![XFCE4 Desktop](./example1.png)
+
+![SSH Ubuntu](./example2.png)
 
 ## 📖 Overview
 This guide explains **how to install and run Ubuntu 24.04 Desktop (XFCE4)** inside **Termux using chroot** on a **rooted Android device**.  
@@ -25,7 +28,11 @@ Open Termux and run:
 
 ```bash
 pkg update -y && pkg upgrade -y
+```
+```bash
 pkg install tur-repo root-repo x11-repo -y
+```
+```bash
 pkg install neofetch busybox tsu wget termux-x11 pulseaudio -y
 ```
 
@@ -51,8 +58,12 @@ wget https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-2
 
 ```bash
 tsu
+```
+```bash
 mkdir ../ubuntu-arm64
 tar xvf ubuntu-base-24.04.3-base-arm64.tar.gz -C ../ubuntu-arm64
+```
+```bash
 exit
 ```
 
@@ -144,9 +155,15 @@ echo "ubuntu:123" | chpasswd
 
 ```bash
 apt update -y && apt upgrade -y
+```
+```bash
 apt install sudo nano vim net-tools git curl locales -y
-locale-gen en_US.UTF-8
+```
+```bash
 apt install xubuntu-desktop dbus-x11 -y
+```
+```bash
+locale-gen en_US.UTF-8
 ```
 
 ---
